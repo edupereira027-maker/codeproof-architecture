@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html class="frame" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+	<title>CodeProof Architecture</title>
+
+	<!-- JQUERY -->
+	<script type="text/javascript" src="../../lib/jquery/jquery.min.js"></script>
+	<!-- BOOTSTRAP -->
+	<link type="text/css" rel="stylesheet" href="../../lib/bootstrap/css/bootstrap.min.yeti.css">
+	<script type="text/javascript" src="../../lib/bootstrap/js/bootstrap-3.4.1.min.js"></script>
+	<!-- REPORT SPECIFIC -->
+	<link type="text/css" rel="stylesheet" href="../../css/model.css">
+	<link type="text/css" rel="stylesheet" href="../../css/i18n.css">
+	<script type="text/javascript" src="../../js/frame.js"></script>
+	<script type="text/javascript" src="../../js/imageMapResizer.min.js"></script>
+</head>
+
+<body>
+	<div class="panel panel-default root-panel">
+
+		<div class="panel-heading root-panel-heading">
+            <!-- Name -->
+               <b>CodeProof Architecture</b>
+
+            <!-- If a View with Viewpoint -->
+		</div>
+
+		<div class="panel-body root-panel-body">
+		    <!-- If this is a digram model (has children and no bounds) show the image -->
+
+			<div role="tabpanel">
+				<!-- Nav tabs -->
+				<ul class="nav nav-tabs" role="tablist">
+                    <!-- Purpose / Documentation / Content -->
+                       <li role="presentation" class="active"><a href="#documentation" aria-controls="documentation" role="tab" data-toggle="tab" class="i18n-purpose"></a></li>
+
+                    <!-- Properties -->
+                    <li role="presentation"><a href="#properties" aria-controls="properties" role="tab" data-toggle="tab" class="i18n-properties"></a></li>
+
+                    <!-- Analysis -->
+
+						<li role="presentation"><a href="#query" aria-controls="query" role="tab" data-toggle="tab" class="i18n-query"></a></li>
+				</ul>
+
+				<!-- Tab panes -->
+				<div class="tab-content">
+					<div role="tabpanel" class="tab-pane active" id="documentation">
+						<div class="convertlinks documentation" style="white-space:pre-wrap"></div>
+					</div>
+					<div role="tabpanel" class="tab-pane" id="properties">
+						<table class="table table-striped table-hover table-condensed">
+							<thead>
+								<tr>
+									<th class="i18n-key"></th>
+									<th class="i18n-value"></th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+					<div role="tabpanel" class="tab-pane" id="analysis">
+						<table class="table table-striped table-hover table-condensed" id="used-in-views">
+							<thead>
+								<tr><th colspan="2" class="i18n-used-in-views" /></tr>
+								<tr>
+									<th class="i18n-name"></th>
+									<th class="i18n-viewpoint"></th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+						<table class="table table-striped table-hover table-condensed" id="model-relations">
+							<thead>
+								<tr><th colspan="4" class="i18n-model-relations" /></tr>
+								<tr>
+									<th class="i18n-name"></th>
+									<th class="i18n-type"></th>
+									<th class="i18n-source"></th>
+									<th class="i18n-target"></th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+						<div role="tabpanel" class="tab-pane" id="query">
+						<br>
+						<style>
+						#myprompt {
+						    width: 80%;
+						    font-family: Consolas,Monaco, monospace;
+						}
+						</style>
+
+						<div id='myconsole'></div>
+
+						<p>
+							<tt><span id="useid">alasql</span> &gt;</tt> <input id='myprompt' autofocus/> 
+						</p>
+
+						<script src='../../lib/alasql/alasql.min.js'></script>
+
+						<script>
+							function decodeURL(s) {
+								return decodeURIComponent(s.replace(/\+/g, "%20"));
+							}
+
+							var first = decodeURI(location.search.substr(1));
+						 	alasql.options.logtarget = 'myconsole';
+							alasql.prompt('myprompt','useid');
+							alasql.prompt('myprompt','useid', first);
+
+							var dataElements = [ ];	  
+						  	var dataProperties = [ ];
+						 	var dataRelationships = [ ];
+						 	var dataViews = [ ];
+						 	var dataViewsContent = [ ];
+						 	var dataFolders = [ ];
+						 	var dataFoldersContent = [ ];
+
+							dataFolders.push({id:"id-codeproof-model", type:"ArchimateModel", name:decodeURL("CodeProof+Architecture"), documentation:decodeURL("")});
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-d692d6a3389241c2bb0dcc60dfc21b6b", contenttype:"Folder"});
+								dataFolders.push({id:"id-d692d6a3389241c2bb0dcc60dfc21b6b", type:"Folder", name:decodeURL("Strategy"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-d692d6a3389241c2bb0dcc60dfc21b6b", contentid:"id-62da4934961243ccad15826f1b2c7d28", contenttype:"ValueStream"});
+										dataElements.push({id:"id-62da4934961243ccad15826f1b2c7d28", type:"ValueStream", specialization:decodeURL(""), name:decodeURL("Lan%C3%A7ar+SaaS+e+atingir+R%2465k%2Fm%C3%AAs"), documentation:decodeURL("Objetivo+estrat%C3%A9gico%3A+break-even+com+receita+de+R%2465.000%2Fm%C3%AAs.+Modelo+de+1%25+sobre+horas+validadas+e+faturadas+pelos+clientes.")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-motivation", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-motivation", type:"Folder", name:decodeURL("Motivation"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-e-driver", contenttype:"Driver"});
+										dataElements.push({id:"id-e-driver", type:"Driver", specialization:decodeURL(""), name:decodeURL("Incerteza+no+Progresso+%2F+Produtividade"), documentation:decodeURL("Driver+estrat%C3%A9gico%3A+falta+de+visibilidade+sobre+efici%C3%AAncia+das+horas+apontadas+por+squads+de+desenvolvimento.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-e-assess", contenttype:"Assessment"});
+										dataElements.push({id:"id-e-assess", type:"Assessment", specialization:decodeURL(""), name:decodeURL("Auditoria+manual+falha+%28Planilhas%29"), documentation:decodeURL("Processo+atual+baseado+em+timesheets+manuais+%E2%80%94+suscet%C3%ADvel+a+erros%2C+falta+de+transpar%C3%AAncia+e+desperd%C3%ADcio+financeiro.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-e-req", contenttype:"Requirement"});
+										dataElements.push({id:"id-e-req", type:"Requirement", specialization:decodeURL(""), name:decodeURL("Suporte+a+Multilinguagem"), documentation:decodeURL("Previsto+no+Roadmap+%E2%80%93+Fase+6%3A+Expans%C3%A3o+internacional+%28multilinguagem%29.+Se%C3%A7%C3%A3o+6+do+documento+TechChallenge+Fase+3.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-e-stak1", contenttype:"Stakeholder"});
+										dataElements.push({id:"id-e-stak1", type:"Stakeholder", specialization:decodeURL(""), name:decodeURL("Consultorias+de+TI"), documentation:decodeURL("Cliente+principal+da+plataforma.+Empresas+de+consultoria+que+gerenciam+squads+de+desenvolvimento.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-e-stak2", contenttype:"Stakeholder"});
+										dataElements.push({id:"id-e-stak2", type:"Stakeholder", specialization:decodeURL(""), name:decodeURL("Gestores+de+TI"), documentation:decodeURL("Aprovam+m%C3%A9tricas+e+validam+horas+no+Dashboard+de+Auditoria.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-52fb2a2256d242acbe37e4e8266a4610", contenttype:"Goal"});
+										dataElements.push({id:"id-52fb2a2256d242acbe37e4e8266a4610", type:"Goal", specialization:decodeURL(""), name:decodeURL("Valida%C3%A7%C3%A3o+Autom%C3%A1tica+de+Horas+via+IA"), documentation:decodeURL("A+IA+%C3%A9+suporte+%C3%A0+decis%C3%A3o+humana%2C+nunca+substituta.+O+sistema+nunca+fatura+automaticamente+sem+aprova%C3%A7%C3%A3o+do+Gestor+ou+Tech+Lead.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-d8f42c0d42e04e1bac587b7dea280642", contenttype:"Requirement"});
+										dataElements.push({id:"id-d8f42c0d42e04e1bac587b7dea280642", type:"Requirement", specialization:decodeURL(""), name:decodeURL("Dashboard+de+Transpar%C3%AAncia"), documentation:decodeURL("Interface+centralizada+onde+gestores+visualizam+correla%C3%A7%C3%A3o+entre+tarefas+planejadas+e+c%C3%B3digo+efetivamente+produzido.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-97d9797c5dd54ee6a81c05b77823cc59", contenttype:"Requirement"});
+										dataElements.push({id:"id-97d9797c5dd54ee6a81c05b77823cc59", type:"Requirement", specialization:decodeURL(""), name:decodeURL("Automa%C3%A7%C3%A3o+do+Fluxo+de+Caixa"), documentation:decodeURL("Monetiza%C3%A7%C3%A3o+automatizada+via+Stripe+Billing+Engine.+Taxa+de+1%25+sobre+horas+validadas+e+aprovadas.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-cbe982ab82024d9c8e772da4a350a58a", contenttype:"Requirement"});
+										dataElements.push({id:"id-cbe982ab82024d9c8e772da4a350a58a", type:"Requirement", specialization:decodeURL(""), name:decodeURL("Motor+de+IA+com+85%25+de+acur%C3%A1cia"), documentation:decodeURL("Requisito+de+viabilidade+do+objetivo+estrat%C3%A9gico.+Acur%C3%A1cia+evolui+via+ciclo+MLOps+com+dados+rotulados+pelos+gestores.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-c5512b379df84c0194eeaf98642a48f0", contenttype:"Requirement"});
+										dataElements.push({id:"id-c5512b379df84c0194eeaf98642a48f0", type:"Requirement", specialization:decodeURL(""), name:decodeURL("Integ.+Ferramentas+Controle+de+Vers%C3%A3o"), documentation:decodeURL("GitHub+e+Jira+cobrem+%2B70%25+do+mercado.+Integra%C3%A7%C3%A3o+via+APIs+nativas+elimina+agentes+no+ambiente+do+cliente.")});
+									dataFoldersContent.push({folderid:"id-f-motivation", contentid:"id-74f979edb8714ac599354ae528cfbc6f", contenttype:"Value"});
+										dataElements.push({id:"id-74f979edb8714ac599354ae528cfbc6f", type:"Value", specialization:decodeURL(""), name:decodeURL("Diverg%C3%AAncias%3A+baseline+15%25+%E2%86%92+meta+%E2%89%A4+3%25"), documentation:decodeURL("KPI+estrat%C3%A9gico.+Baseline+de+mercado+%28StaffVizz%29%3A+%7E15%25+diverg%C3%AAncia+entre+horas+reportadas+e+validadas.+Meta+do+CodeProof%3A+%E2%89%A4+3%25+via+Motor+de+IA.+Protege+R%24150k+para+cada+R%241M+faturado.")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-business", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-business", type:"Folder", name:decodeURL("Business"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-business", contentid:"id-e-ba", contenttype:"BusinessActor"});
+										dataElements.push({id:"id-e-ba", type:"BusinessActor", specialization:decodeURL(""), name:decodeURL("BA+%E2%80%93+Consultorias"), documentation:decodeURL("Cliente+da+plataforma.+Empresas+de+consultoria+de+TI+que+gerenciam+squads+de+desenvolvimento+externo+e+interno.")});
+									dataFoldersContent.push({folderid:"id-f-business", contentid:"id-e-br1", contenttype:"BusinessRole"});
+										dataElements.push({id:"id-e-br1", type:"BusinessRole", specialization:decodeURL(""), name:decodeURL("BR+%E2%80%93+Gestor+de+TI"), documentation:decodeURL("Supervis%C3%A3o+e+aprova%C3%A7%C3%A3o+de+horas.+Revisa+m%C3%A9tricas+no+Dashboard+de+Auditoria+e+aprova+ou+contesta+classifica%C3%A7%C3%B5es+da+IA.+Acesso+a+m%C3%A9tricas+agregadas+e+individualizadas+da+equipe+%28Se%C3%A7%C3%A3o+3.5.4+do+documento%29.")});
+									dataFoldersContent.push({folderid:"id-f-business", contentid:"id-e-br2", contenttype:"BusinessRole"});
+										dataElements.push({id:"id-e-br2", type:"BusinessRole", specialization:decodeURL(""), name:decodeURL("BR+%E2%80%93+Tech+Lead"), documentation:decodeURL("Guardi%C3%A3o+t%C3%A9cnico.+Perfil+distinto+com+acesso+a+m%C3%A9tricas+individualizadas+%28Se%C3%A7%C3%A3o+3.5.4%29.+Colabora+com+o+Gestor+de+TI+via+Association+%E2%80%94+n%C3%A3o+%C3%A9+hierarquia.+Ambos+realizam+o+BP+de+Valida%C3%A7%C3%A3o.")});
+									dataFoldersContent.push({folderid:"id-f-business", contentid:"id-e-bp", contenttype:"BusinessProcess"});
+										dataElements.push({id:"id-e-bp", type:"BusinessProcess", specialization:decodeURL(""), name:decodeURL("BP+%E2%80%93+Valida%C3%A7%C3%A3o+de+Produtividade+via+IA"), documentation:decodeURL("Processo+central%3A+correla%C3%A7%C3%A3o+da+atividade+real+de+codifica%C3%A7%C3%A3o+com+horas+reportadas.+Inclui+valida%C3%A7%C3%A3o+humana+obrigat%C3%B3ria+pelo+Gestor+e%2Fou+Tech+Lead+antes+de+qualquer+faturamento.")});
+									dataFoldersContent.push({folderid:"id-f-business", contentid:"id-e-bs", contenttype:"BusinessService"});
+										dataElements.push({id:"id-e-bs", type:"BusinessService", specialization:decodeURL(""), name:decodeURL("BS+%E2%80%93+Servi%C3%A7o+de+Valida%C3%A7%C3%A3o+Autom%C3%A1tica+de+Horas"), documentation:decodeURL("Servi%C3%A7o+de+neg%C3%B3cio+exposto+ao+cliente+externo.+Garante+que+o+faturamento+seja+baseado+em+entregas+validadas%2C+eliminando+falhas+do+processo+manual+%28planilhas%29.")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-application", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-application", type:"Folder", name:decodeURL("Application"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-e-ai-gh", contenttype:"ApplicationInterface"});
+										dataElements.push({id:"id-e-ai-gh", type:"ApplicationInterface", specialization:decodeURL(""), name:decodeURL("API+GitHub"), documentation:decodeURL("Captura+commits+via+webhook+e+API+REST.+Sem+agente+instalado+no+ambiente+do+cliente+%E2%80%94+reduz+atrito+no+onboarding.+%28Fase+C+%E2%80%94+vis%C3%A3o+l%C3%B3gica%29")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-e-ai-ji", contenttype:"ApplicationInterface"});
+										dataElements.push({id:"id-e-ai-ji", type:"ApplicationInterface", specialization:decodeURL(""), name:decodeURL("API+Jira"), documentation:decodeURL("Recebe+backlog+de+tarefas+e+sprints+via+API+REST+para+cruzamento+com+commits.+%28Fase+C+%E2%80%94+vis%C3%A3o+l%C3%B3gica%29")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-e-do-cm", contenttype:"DataObject"});
+										dataElements.push({id:"id-e-do-cm", type:"DataObject", specialization:decodeURL(""), name:decodeURL("Logs+de+Commits"), documentation:decodeURL("Dados+t%C3%A9cnicos+operacionais%3A+commits%2C+arquivos+modificados%2C+branches%2C+pull+requests%2C+timestamps.+Origem%3A+GitHub.")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-e-do-bk", contenttype:"DataObject"});
+										dataElements.push({id:"id-e-do-bk", type:"DataObject", specialization:decodeURL(""), name:decodeURL("Backlog+de+Tarefas"), documentation:decodeURL("Dados+t%C3%A9cnicos+operacionais%3A+tarefas%2C+sprints%2C+estimativas+de+esfor%C3%A7o+planejado.+Origem%3A+Jira.")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-e-do-mt", contenttype:"DataObject"});
+										dataElements.push({id:"id-e-do-mt", type:"DataObject", specialization:decodeURL(""), name:decodeURL("M%C3%A9tricas+de+Produtividade"), documentation:decodeURL("Dados+anal%C3%ADticos%3A+estimativas+de+horas%2C+correla%C3%A7%C3%A3o+commit+%C3%97+tarefa%2C+indicadores+de+produtividade+por+desenvolvedor+e+equipe.")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-2086bc7778c749afbb62eb81403a5205", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-2086bc7778c749afbb62eb81403a5205", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Motor+de+IA"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-eb9a6cf32008473fb292c192eee14b34", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-eb9a6cf32008473fb292c192eee14b34", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Dashboard+de+Auditoria"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-748835c3cfb3436b88968deb9df7fb22", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-748835c3cfb3436b88968deb9df7fb22", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Stripe+Billing+Engine"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-2fb06aec32a647e08eafad40838fede0", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-2fb06aec32a647e08eafad40838fede0", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Servi%C3%A7o+de+Integra%C3%A7%C3%A3o"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-641eae2216d245aab5995e9a38054ab0", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-641eae2216d245aab5995e9a38054ab0", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Servi%C3%A7o+de+Valida%C3%A7%C3%A3o"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-application", contentid:"id-55f787877d54497b89c224bd299cb41b", contenttype:"ApplicationComponent"});
+										dataElements.push({id:"id-55f787877d54497b89c224bd299cb41b", type:"ApplicationComponent", specialization:decodeURL(""), name:decodeURL("Servi%C3%A7o+de+Billing"), documentation:decodeURL("")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-technology", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-technology", type:"Folder", name:decodeURL("Technology+%26+Physical"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-e-gh-ext", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-e-gh-ext", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("API+GitHub+%28Externa%29"), documentation:decodeURL("System+Interface+externa.+Ponto+de+entrada+de+dados+de+commits+para+a+plataforma.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-e-ji-ext", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-e-ji-ext", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("API+Jira+%28Externa%29"), documentation:decodeURL("System+Interface+externa.+Ponto+de+entrada+de+dados+de+backlog+para+a+plataforma.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-e-kv", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-e-kv", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("Key+Vault+%E2%80%93+Gest%C3%A3o+de+Segredos"), documentation:decodeURL("Fornece+%28Serving%29+tokens%2C+chaves+de+API+e+certificados+aos+containers+em+runtime.+Citado+no+Checklist+de+Conformidade+%28Se%C3%A7%C3%A3o+4.4%29.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-e-cloud", contenttype:"Node"});
+										dataElements.push({id:"id-e-cloud", type:"Node", specialization:decodeURL(""), name:decodeURL("Infraestrutura+em+Nuvem+%28Agn%C3%B3stica+de+Provider%29"), documentation:decodeURL("Agn%C3%B3stico+de+cloud+provider+%28AWS%2FAzure%2FGCP%29.+Kubernetes+garante+portabilidade+e+evita+lock-in%2C+protegendo+a+margem+financeira+no+longo+prazo.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-e-k8s", contenttype:"Node"});
+										dataElements.push({id:"id-e-k8s", type:"Node", specialization:decodeURL(""), name:decodeURL("Orquestrador+de+Containers+%28Kubernetes%29"), documentation:decodeURL("Gerencia+escala+horizontal+dos+containers.+Motor+IA+Container+escala+em+picos+de+sprint%3B+Stripe+opera+em+cad%C3%AAncia+mensal+%E2%80%94+microsservi%C3%A7os+permitem+escala+independente+por+contexto+DDD.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-09c345267b084ac0b797075fc5bccc83", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-09c345267b084ac0b797075fc5bccc83", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("WAF+%2F+Firewall+de+Aplica%C3%A7%C3%A3o+%28Infraestrutura%29"), documentation:decodeURL("Seguran%C3%A7a+de+per%C3%ADmetro.+Todas+as+requisi%C3%A7%C3%B5es+das+APIs+externas+passam+pelo+WAF+antes+de+atingir+o+Orquestrador.+Citado+na+Estrat%C3%A9gia+de+Prote%C3%A7%C3%A3o+de+Per%C3%ADmetro+%28Se%C3%A7%C3%A3o+4.2%29+e+no+PRI+%28Se%C3%A7%C3%A3o+4.5%29.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-eef63497acf64dae9e7dba2377f131af", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-eef63497acf64dae9e7dba2377f131af", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("Servidor+de+Banco+de+Dados"), documentation:decodeURL("Persist%C3%AAncia+de+m%C3%A9tricas+de+produtividade+e+dados+rotulados+pelo+feedback+dos+gestores.+Dados+rotulados+alimentam+o+ciclo+de+re-treinamento+peri%C3%B3dico+%28MLOps%29.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-c5ba7e74431b46fe85a1d86846260442", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-c5ba7e74431b46fe85a1d86846260442", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("Motor+de+IA"), documentation:decodeURL("N%C3%BAcleo+l%C3%B3gico+de+processamento+%28Fase+C+%E2%80%94+abstrato%29.+Correlaciona+planejado+%28Jira%29+%C3%97+executado+%28GitHub%29+para+gerar+M%C3%A9tricas+de+Produtividade.+NOTA%3A+A+decomposi%C3%A7%C3%A3o+em+microsservi%C3%A7os+DDD+pertence+%C3%A0+Fase+D+%28Technology+Layer%29.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-c5ebceb03f9d4ae6944840f8af5f36b0", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-c5ebceb03f9d4ae6944840f8af5f36b0", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("Stripe+Billing+Engine"), documentation:decodeURL("Monetiza%C3%A7%C3%A3o+automatizada.+Taxa+de+1%25+sobre+volume+de+horas+validadas+e+aprovadas+pelo+gestor.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-8525e59f30704ee8a06f8293c9388ce9", contenttype:"SystemSoftware"});
+										dataElements.push({id:"id-8525e59f30704ee8a06f8293c9388ce9", type:"SystemSoftware", specialization:decodeURL(""), name:decodeURL("Dashboard+de+Auditoria"), documentation:decodeURL("Interface+de+valida%C3%A7%C3%A3o+humana.+Gestor+e+Tech+Lead+revisam%2C+aprovam+ou+contestam+classifica%C3%A7%C3%B5es+da+IA.+O+sistema+nunca+fatura+automaticamente.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-d936079e9bee4989a3f85df8146af57a", contenttype:"TechnologyService"});
+										dataElements.push({id:"id-d936079e9bee4989a3f85df8146af57a", type:"TechnologyService", specialization:decodeURL(""), name:decodeURL("Motor+de+IA+Container"), documentation:decodeURL("DDD+%E2%80%93+Contexto%3A+Correla%C3%A7%C3%A3o+e+Valida%C3%A7%C3%A3o.+Cruza+commit+%C3%97+tarefa%2C+calcula+esfor%C3%A7o+real+e+gera+M%C3%A9tricas+de+Produtividade.+Escala+horizontalmente+em+picos+de+sprint.+Acur%C3%A1cia+alvo%3A+85%25.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-fc6aeab6db3e421a8cd105fe0671ef12", contenttype:"TechnologyService"});
+										dataElements.push({id:"id-fc6aeab6db3e421a8cd105fe0671ef12", type:"TechnologyService", specialization:decodeURL(""), name:decodeURL("Stripe+Billing+Engine+Container"), documentation:decodeURL("DDD+%E2%80%93+Contexto%3A+Monetiza%C3%A7%C3%A3o.+Cad%C3%AAncia+mensal.+Cobra+1%25+sobre+horas+aprovadas+via+Stripe+ap%C3%B3s+valida%C3%A7%C3%A3o+humana.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-f8bb306486934546a86838e274bb536d", contenttype:"TechnologyService"});
+										dataElements.push({id:"id-f8bb306486934546a86838e274bb536d", type:"TechnologyService", specialization:decodeURL(""), name:decodeURL("Dashboard+Auditoria+Container"), documentation:decodeURL("DDD+%E2%80%93+Contexto%3A+Visualiza%C3%A7%C3%A3o.+Serve+a+interface+web+do+Dashboard+para+Gestor+de+TI+e+Tech+Lead.")});
+									dataFoldersContent.push({folderid:"id-f-technology", contentid:"id-aa8052415b864c04a9e343982a0d3514", contenttype:"TechnologyService"});
+										dataElements.push({id:"id-aa8052415b864c04a9e343982a0d3514", type:"TechnologyService", specialization:decodeURL(""), name:decodeURL("Key+Vault"), documentation:decodeURL("Ciclo+de+feedback+ativo%3A+Gestor+aprova%2Fcontesta+%E2%86%92+dado+rotulado+persiste+no+BD+%E2%86%92+Orquestrador+dispara+novo+treinamento+%E2%86%92+Motor+IA+Container+atualizado+com+maior+acur%C3%A1cia.+%28Se%C3%A7%C3%A3o+1.2.4%29")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-0906a170f883476e930ae72cbc437778", contenttype:"Folder"});
+								dataFolders.push({id:"id-0906a170f883476e930ae72cbc437778", type:"Folder", name:decodeURL("Implementation+%26+Migration"), documentation:decodeURL("")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-8a1b95bf9b07439b8080dc677ea59d69", contenttype:"Folder"});
+								dataFolders.push({id:"id-8a1b95bf9b07439b8080dc677ea59d69", type:"Folder", name:decodeURL("Other"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-8a1b95bf9b07439b8080dc677ea59d69", contentid:"id-1ff387d7c21f4f629b0abd4211722178", contenttype:"Grouping"});
+										dataElements.push({id:"id-1ff387d7c21f4f629b0abd4211722178", type:"Grouping", specialization:decodeURL(""), name:decodeURL("Grouping"), documentation:decodeURL("")});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-relations", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-relations", type:"Folder", name:decodeURL("Relations"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-01", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-r-01", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-driver", targetid:"id-e-assess"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-05", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-05", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak1", targetid:"id-62da4934961243ccad15826f1b2c7d28"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-06", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-06", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak2", targetid:"id-62da4934961243ccad15826f1b2c7d28"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-07", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-07", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak2", targetid:"id-e-br1"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-08", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-08", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-62da4934961243ccad15826f1b2c7d28", targetid:"id-e-bp"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-09", contenttype:"AssignmentRelationship"});
+										dataRelationships.push({id:"id-r-09", type:"AssignmentRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ba", targetid:"id-e-br1"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-10", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-10", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-br1", targetid:"id-e-br2"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-11", contenttype:"AssignmentRelationship"});
+										dataRelationships.push({id:"id-r-11", type:"AssignmentRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-br1", targetid:"id-e-bp"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-12", contenttype:"AssignmentRelationship"});
+										dataRelationships.push({id:"id-r-12", type:"AssignmentRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-br2", targetid:"id-e-bp"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-13", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-r-13", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-bp", targetid:"id-e-bs"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-14", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-14", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-8525e59f30704ee8a06f8293c9388ce9", targetid:"id-e-bp"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-15", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-15", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ai-gh", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-16", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-16", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ai-ji", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-17", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-17", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-do-cm", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-18", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-18", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-do-bk", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-21", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-r-21", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-c5ba7e74431b46fe85a1d86846260442", targetid:"id-c5ebceb03f9d4ae6944840f8af5f36b0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-22", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-22", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-8525e59f30704ee8a06f8293c9388ce9", targetid:"id-e-bs"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-30", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-30", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-09c345267b084ac0b797075fc5bccc83", targetid:"id-e-k8s"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-32", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-32", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-kv", targetid:"id-d936079e9bee4989a3f85df8146af57a"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-33", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-33", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-kv", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-34", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-r-34", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-kv", targetid:"id-fc6aeab6db3e421a8cd105fe0671ef12"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-35", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-r-35", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-e-k8s"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-43", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-r-43", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-eef63497acf64dae9e7dba2377f131af", targetid:"id-aa8052415b864c04a9e343982a0d3514"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-44", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-r-44", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-aa8052415b864c04a9e343982a0d3514", targetid:"id-e-k8s"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-45", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-45", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-52fb2a2256d242acbe37e4e8266a4610", targetid:"id-62da4934961243ccad15826f1b2c7d28"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-48", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-48", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-cbe982ab82024d9c8e772da4a350a58a", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-50", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-50", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d8f42c0d42e04e1bac587b7dea280642", targetid:"id-8525e59f30704ee8a06f8293c9388ce9"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-52", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-52", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-97d9797c5dd54ee6a81c05b77823cc59", targetid:"id-c5ebceb03f9d4ae6944840f8af5f36b0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-54", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-54", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-c5512b379df84c0194eeaf98642a48f0", targetid:"id-e-ai-gh"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-r-55", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-r-55", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-c5512b379df84c0194eeaf98642a48f0", targetid:"id-e-ai-ji"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-4c059b3f375947dcb1d623736236317b", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-4c059b3f375947dcb1d623736236317b", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-assess", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-457b71ebf6b648dfb41df3f9f3386c5d", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-457b71ebf6b648dfb41df3f9f3386c5d", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-driver", targetid:"id-e-stak1"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-babd879937b34c0eb210573be11e11db", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-babd879937b34c0eb210573be11e11db", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-driver", targetid:"id-e-stak2"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-be802ef32bbc488fb7cf30c8ec260bd8", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-be802ef32bbc488fb7cf30c8ec260bd8", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak1", targetid:"id-e-stak2"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-63bb3f638c494eabb72f46c2a0855384", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-63bb3f638c494eabb72f46c2a0855384", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak2", targetid:"id-e-driver"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-c7004bb0ee83477d9d0b98303b8e5812", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-c7004bb0ee83477d9d0b98303b8e5812", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-stak1", targetid:"id-e-driver"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-535f60f257f3430fa1313ef9d02bb4c9", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-535f60f257f3430fa1313ef9d02bb4c9", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-52fb2a2256d242acbe37e4e8266a4610", targetid:"id-e-bp"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-f52af8b03f8348feb2428e1e81666089", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-f52af8b03f8348feb2428e1e81666089", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d8f42c0d42e04e1bac587b7dea280642", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-390b3f1107e54171bb8c79c3e320fd2d", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-390b3f1107e54171bb8c79c3e320fd2d", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-cbe982ab82024d9c8e772da4a350a58a", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-3634ad89176a46528b97e56397857ff5", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-3634ad89176a46528b97e56397857ff5", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-97d9797c5dd54ee6a81c05b77823cc59", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-a2b7f41d8846480783558850c5af54cf", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-a2b7f41d8846480783558850c5af54cf", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-52fb2a2256d242acbe37e4e8266a4610", targetid:"id-e-req"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-80a06456e87d4c5eac687187c5ac10b5", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-80a06456e87d4c5eac687187c5ac10b5", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-req", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-60d283d3c45c4b9eb876baf79288830c", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-60d283d3c45c4b9eb876baf79288830c", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-c5512b379df84c0194eeaf98642a48f0", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-b39616578ce04422a5eb3d99f28d9d24", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-b39616578ce04422a5eb3d99f28d9d24", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-62da4934961243ccad15826f1b2c7d28", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-1901e4d14de645178f68459697d3ad74", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-1901e4d14de645178f68459697d3ad74", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-0c0f28a52e524a70bf3b8536ef8713b3", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-0c0f28a52e524a70bf3b8536ef8713b3", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-d936079e9bee4989a3f85df8146af57a"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-381abaa2da7249758c60b88283690bb4", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-381abaa2da7249758c60b88283690bb4", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-c5ebceb03f9d4ae6944840f8af5f36b0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-1e58516130524f2089623744971d4334", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-1e58516130524f2089623744971d4334", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-gh-ext", targetid:"id-09c345267b084ac0b797075fc5bccc83"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-5823734a16404d3295cc1ee65ebe08e5", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-5823734a16404d3295cc1ee65ebe08e5", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ji-ext", targetid:"id-09c345267b084ac0b797075fc5bccc83"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-d2df1628f6544c1594af0c4cd8319a03", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-d2df1628f6544c1594af0c4cd8319a03", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-f8bb306486934546a86838e274bb536d", targetid:"id-eef63497acf64dae9e7dba2377f131af"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-60b3d45c7de6482e895af29d62dea817", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-60b3d45c7de6482e895af29d62dea817", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d936079e9bee4989a3f85df8146af57a", targetid:"id-eef63497acf64dae9e7dba2377f131af"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-837849be4b054f5bb8bd0d3dadb4dfd8", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-837849be4b054f5bb8bd0d3dadb4dfd8", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-c5ba7e74431b46fe85a1d86846260442", targetid:"id-e-do-mt"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-f10ea1df01b44e8c95fdbb43dd2f74b2", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-f10ea1df01b44e8c95fdbb43dd2f74b2", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-do-mt", targetid:"id-8525e59f30704ee8a06f8293c9388ce9"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-3ca02ef767584a378b1c096de94fba5c", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-3ca02ef767584a378b1c096de94fba5c", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-k8s", targetid:"id-d936079e9bee4989a3f85df8146af57a"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-03d2eff6d9924b86b6a14b8d21121ea7", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-03d2eff6d9924b86b6a14b8d21121ea7", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d936079e9bee4989a3f85df8146af57a", targetid:"id-c5ba7e74431b46fe85a1d86846260442"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-7dc1f905cdd943cdb0c170d0ae62d472", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-7dc1f905cdd943cdb0c170d0ae62d472", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-fc6aeab6db3e421a8cd105fe0671ef12", targetid:"id-c5ebceb03f9d4ae6944840f8af5f36b0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-0318c19b141f4a5bbd11d7f4c6603ca3", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-0318c19b141f4a5bbd11d7f4c6603ca3", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-k8s", targetid:"id-fc6aeab6db3e421a8cd105fe0671ef12"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-3983ed61b8264c878b507c6d17257ec2", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-3983ed61b8264c878b507c6d17257ec2", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-f8bb306486934546a86838e274bb536d", targetid:"id-8525e59f30704ee8a06f8293c9388ce9"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-86e3b1f9f51e4a3abad8165bafd5f2de", contenttype:"AssociationRelationship"});
+										dataRelationships.push({id:"id-86e3b1f9f51e4a3abad8165bafd5f2de", type:"AssociationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-k8s", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-5babfc23203641e5887dda3554cf8fe1", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-5babfc23203641e5887dda3554cf8fe1", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-fc6aeab6db3e421a8cd105fe0671ef12", targetid:"id-eef63497acf64dae9e7dba2377f131af"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-b325bb5c3f70403faa400dc77348a312", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-b325bb5c3f70403faa400dc77348a312", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d936079e9bee4989a3f85df8146af57a", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-65dbf11763bc45a09a286c645a1a95d8", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-65dbf11763bc45a09a286c645a1a95d8", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-d936079e9bee4989a3f85df8146af57a", targetid:"id-fc6aeab6db3e421a8cd105fe0671ef12"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-abc230a612a64d039f9838b306224bd6", contenttype:"AccessRelationship"});
+										dataRelationships.push({id:"id-abc230a612a64d039f9838b306224bd6", type:"AccessRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ai-gh", targetid:"id-e-do-cm"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-541d83c6367f4d85bfd687df2783b3ed", contenttype:"TriggeringRelationship"});
+										dataRelationships.push({id:"id-541d83c6367f4d85bfd687df2783b3ed", type:"TriggeringRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-e-ai-gh"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-ba50f03dceff4d168da73d058850277b", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-ba50f03dceff4d168da73d058850277b", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ai-gh", targetid:"id-2086bc7778c749afbb62eb81403a5205"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-01781bf84929493597ed38bd9d66ad42", contenttype:"AccessRelationship"});
+										dataRelationships.push({id:"id-01781bf84929493597ed38bd9d66ad42", type:"AccessRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-e-do-cm"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-3bd6f25db27b4b94a646f63b49a33f84", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-3bd6f25db27b4b94a646f63b49a33f84", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-ai-ji", targetid:"id-2086bc7778c749afbb62eb81403a5205"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-2123f73da5654c8eb4e2698d8ab535b1", contenttype:"AccessRelationship"});
+										dataRelationships.push({id:"id-2123f73da5654c8eb4e2698d8ab535b1", type:"AccessRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-e-do-bk"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-eeaa5652ce2745a3b8a9a4e8ea134e6a", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-eeaa5652ce2745a3b8a9a4e8ea134e6a", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-748835c3cfb3436b88968deb9df7fb22"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-55c22ec37e7d4e749e118519c79eba3f", contenttype:"AccessRelationship"});
+										dataRelationships.push({id:"id-55c22ec37e7d4e749e118519c79eba3f", type:"AccessRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-e-do-mt"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-01e0f2ccb0bb4bceaf7574be26592d11", contenttype:"AccessRelationship"});
+										dataRelationships.push({id:"id-01e0f2ccb0bb4bceaf7574be26592d11", type:"AccessRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-eb9a6cf32008473fb292c192eee14b34", targetid:"id-e-do-mt"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-29aedb7f9ac0418f981e937c53051438", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-29aedb7f9ac0418f981e937c53051438", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-kv", targetid:"id-eef63497acf64dae9e7dba2377f131af"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-ddc0b729519044ca8d99a7b0f001ec95", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-ddc0b729519044ca8d99a7b0f001ec95", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-bp", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-5dbb4c39c3954010b9badcba5f53ddd6", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-5dbb4c39c3954010b9badcba5f53ddd6", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-bs", targetid:"id-2086bc7778c749afbb62eb81403a5205"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-a33b22c62a544fa1a18ef78d1f9c3b87", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-a33b22c62a544fa1a18ef78d1f9c3b87", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-d936079e9bee4989a3f85df8146af57a"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-61b1c41ab1694b288669008f6e758f7a", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-61b1c41ab1694b288669008f6e758f7a", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-eb9a6cf32008473fb292c192eee14b34", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-97cd95d0a8144b8cb62c24196d51e8f8", contenttype:"FlowRelationship"});
+										dataRelationships.push({id:"id-97cd95d0a8144b8cb62c24196d51e8f8", type:"FlowRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-748835c3cfb3436b88968deb9df7fb22", targetid:"id-fc6aeab6db3e421a8cd105fe0671ef12"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-1edb2e0773824ccf9cbaae5103965d75", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-1edb2e0773824ccf9cbaae5103965d75", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-eb9a6cf32008473fb292c192eee14b34", targetid:"id-8525e59f30704ee8a06f8293c9388ce9"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-18f16d074eac493c96bba9737bfa9169", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-18f16d074eac493c96bba9737bfa9169", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-62da4934961243ccad15826f1b2c7d28", targetid:"id-74f979edb8714ac599354ae528cfbc6f"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-a1ddde11aa4f4b1588ec85aabe14ad48", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-a1ddde11aa4f4b1588ec85aabe14ad48", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-62da4934961243ccad15826f1b2c7d28", targetid:"id-74f979edb8714ac599354ae528cfbc6f"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-87ebd74f4d594f6eb17c5e8839b28392", contenttype:"InfluenceRelationship"});
+										dataRelationships.push({id:"id-87ebd74f4d594f6eb17c5e8839b28392", type:"InfluenceRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-74f979edb8714ac599354ae528cfbc6f", targetid:"id-52fb2a2256d242acbe37e4e8266a4610"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-1305788afe74487bad4434097700acd2", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-1305788afe74487bad4434097700acd2", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-2fb06aec32a647e08eafad40838fede0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-c744a796d7e5444c9be4d378c1493d2d", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-c744a796d7e5444c9be4d378c1493d2d", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-641eae2216d245aab5995e9a38054ab0"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-e065a706b70c494a912f49d75713f234", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-e065a706b70c494a912f49d75713f234", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-55f787877d54497b89c224bd299cb41b"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-a760bc0225ec46109995604e3d5a2c54", contenttype:"CompositionRelationship"});
+										dataRelationships.push({id:"id-a760bc0225ec46109995604e3d5a2c54", type:"CompositionRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-09c345267b084ac0b797075fc5bccc83"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-c514b64f89234dd48ba27a2daca7b8d6", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-c514b64f89234dd48ba27a2daca7b8d6", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-cloud", targetid:"id-aa8052415b864c04a9e343982a0d3514"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-f4f26bccec6a42f1a29b8b1905d44c91", contenttype:"RealizationRelationship"});
+										dataRelationships.push({id:"id-f4f26bccec6a42f1a29b8b1905d44c91", type:"RealizationRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-k8s", targetid:"id-aa8052415b864c04a9e343982a0d3514"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-f34277bebf1b405da232e8740dcaca53", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-f34277bebf1b405da232e8740dcaca53", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-e-bs", targetid:"id-2086bc7778c749afbb62eb81403a5205"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-bb8fcfca53824bb1aee3e980b7a99af3", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-bb8fcfca53824bb1aee3e980b7a99af3", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-eb9a6cf32008473fb292c192eee14b34", targetid:"id-f8bb306486934546a86838e274bb536d"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-0fbf21685ca74962bd3d191e4719c5d3", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-0fbf21685ca74962bd3d191e4719c5d3", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-748835c3cfb3436b88968deb9df7fb22", targetid:"id-fc6aeab6db3e421a8cd105fe0671ef12"});
+									dataFoldersContent.push({folderid:"id-f-relations", contentid:"id-5eab8a145ac8439eb5033fc5fd89ff00", contenttype:"ServingRelationship"});
+										dataRelationships.push({id:"id-5eab8a145ac8439eb5033fc5fd89ff00", type:"ServingRelationship", specialization:decodeURL(""), name:decodeURL(""), documentation:decodeURL(""), sourceid:"id-2086bc7778c749afbb62eb81403a5205", targetid:"id-d936079e9bee4989a3f85df8146af57a"});
+
+								dataFoldersContent.push({folderid:"id-codeproof-model", contentid:"id-f-views", contenttype:"Folder"});
+								dataFolders.push({id:"id-f-views", type:"Folder", name:decodeURL("Views"), documentation:decodeURL("")});
+									dataFoldersContent.push({folderid:"id-f-views", contentid:"id-feae5fee5dd34442bccb312a5ec10f9a", contenttype:"ArchimateDiagramModel"});
+										dataViews.push({id:"id-feae5fee5dd34442bccb312a5ec10f9a", type:"ArchimateDiagramModel", name:decodeURL("1.+Vis%C3%A3o+de+Arquitetura+-+Fase+A"), documentation:decodeURL("")});
+												dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-62da4934961243ccad15826f1b2c7d28", contenttype:"ValueStream"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-97d9797c5dd54ee6a81c05b77823cc59", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-52fb2a2256d242acbe37e4e8266a4610", contenttype:"Goal"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-d8f42c0d42e04e1bac587b7dea280642", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-e-stak1", contenttype:"Stakeholder"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-e-stak2", contenttype:"Stakeholder"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-cbe982ab82024d9c8e772da4a350a58a", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-e-driver", contenttype:"Driver"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-74f979edb8714ac599354ae528cfbc6f", contenttype:"Value"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-c5512b379df84c0194eeaf98642a48f0", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-e-assess", contenttype:"Assessment"});
+														dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-e-req", contenttype:"Requirement"});
+												
+
+																		dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-a1ddde11aa4f4b1588ec85aabe14ad48", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-3634ad89176a46528b97e56397857ff5", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-f52af8b03f8348feb2428e1e81666089", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-be802ef32bbc488fb7cf30c8ec260bd8", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-c7004bb0ee83477d9d0b98303b8e5812", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-63bb3f638c494eabb72f46c2a0855384", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-390b3f1107e54171bb8c79c3e320fd2d", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-r-01", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-87ebd74f4d594f6eb17c5e8839b28392", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-60d283d3c45c4b9eb876baf79288830c", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-4c059b3f375947dcb1d623736236317b", contenttype:"AssociationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-feae5fee5dd34442bccb312a5ec10f9a", contentid:"id-80a06456e87d4c5eac687187c5ac10b5", contenttype:"RealizationRelationship"});
+
+												
+
+									dataFoldersContent.push({folderid:"id-f-views", contentid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contenttype:"ArchimateDiagramModel"});
+										dataViews.push({id:"id-9dcc9b5e400e4780a2a4cee986d6fe41", type:"ArchimateDiagramModel", name:decodeURL("4.+Arquitetura+de+Tecnologia+-+Fase+D"), documentation:decodeURL("")});
+														dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-e-cloud", contenttype:"Node"});
+																dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-eef63497acf64dae9e7dba2377f131af", contenttype:"SystemSoftware"});
+																dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-e-k8s", contenttype:"Node"});
+																		dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-f8bb306486934546a86838e274bb536d", contenttype:"TechnologyService"});
+																		dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-d936079e9bee4989a3f85df8146af57a", contenttype:"TechnologyService"});
+																		dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-fc6aeab6db3e421a8cd105fe0671ef12", contenttype:"TechnologyService"});
+																
+																dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-aa8052415b864c04a9e343982a0d3514", contenttype:"TechnologyService"});
+																dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-09c345267b084ac0b797075fc5bccc83", contenttype:"SystemSoftware"});
+														
+														dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-e-ji-ext", contenttype:"SystemSoftware"});
+														dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-e-gh-ext", contenttype:"SystemSoftware"});
+												
+
+																				dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-r-35", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-a760bc0225ec46109995604e3d5a2c54", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-c514b64f89234dd48ba27a2daca7b8d6", contenttype:"RealizationRelationship"});
+
+																						dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-0318c19b141f4a5bbd11d7f4c6603ca3", contenttype:"AssociationRelationship"});
+																						dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-3ca02ef767584a378b1c096de94fba5c", contenttype:"AssociationRelationship"});
+																						dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-86e3b1f9f51e4a3abad8165bafd5f2de", contenttype:"AssociationRelationship"});
+																						dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-f4f26bccec6a42f1a29b8b1905d44c91", contenttype:"RealizationRelationship"});
+
+																								dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-d2df1628f6544c1594af0c4cd8319a03", contenttype:"FlowRelationship"});
+
+																								dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-65dbf11763bc45a09a286c645a1a95d8", contenttype:"FlowRelationship"});
+																								dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-b325bb5c3f70403faa400dc77348a312", contenttype:"FlowRelationship"});
+																								dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-60b3d45c7de6482e895af29d62dea817", contenttype:"FlowRelationship"});
+
+																								dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-5babfc23203641e5887dda3554cf8fe1", contenttype:"FlowRelationship"});
+
+																
+																						dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-r-30", contenttype:"ServingRelationship"});
+
+														
+																				dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-5823734a16404d3295cc1ee65ebe08e5", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-9dcc9b5e400e4780a2a4cee986d6fe41", contentid:"id-1e58516130524f2089623744971d4334", contenttype:"FlowRelationship"});
+
+												
+
+									dataFoldersContent.push({folderid:"id-f-views", contentid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contenttype:"ArchimateDiagramModel"});
+										dataViews.push({id:"id-9c25973fe13e4b90a1fba1e9a51a0019", type:"ArchimateDiagramModel", name:decodeURL("2.+Arquitetura+de+Neg%C3%B3cio+-+Fase+B"), documentation:decodeURL("")});
+														dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-e-br2", contenttype:"BusinessRole"});
+														dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-e-br1", contenttype:"BusinessRole"});
+														dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-e-bs", contenttype:"BusinessService"});
+														dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-e-ba", contenttype:"BusinessActor"});
+														dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-e-bp", contenttype:"BusinessProcess"});
+												
+
+																				dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-r-12", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-r-10", contenttype:"AssociationRelationship"});
+																				dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-r-11", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-r-09", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-9c25973fe13e4b90a1fba1e9a51a0019", contentid:"id-r-13", contenttype:"RealizationRelationship"});
+
+												
+
+									dataFoldersContent.push({folderid:"id-f-views", contentid:"id-24811cefba5b47be9023c59e6cafc447", contenttype:"ArchimateDiagramModel"});
+										dataViews.push({id:"id-24811cefba5b47be9023c59e6cafc447", type:"ArchimateDiagramModel", name:decodeURL("3.+Arquitetura+de+Sistemas+-+Fase+C"), documentation:decodeURL("")});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e-do-cm", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e-ai-gh", contenttype:"ApplicationInterface"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-2086bc7778c749afbb62eb81403a5205", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-2fb06aec32a647e08eafad40838fede0", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-641eae2216d245aab5995e9a38054ab0", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-55f787877d54497b89c224bd299cb41b", contenttype:"ApplicationComponent"});
+														
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e-ai-ji", contenttype:"ApplicationInterface"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e-do-bk", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e-do-mt", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-eb9a6cf32008473fb292c192eee14b34", contenttype:"ApplicationComponent"});
+														dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-748835c3cfb3436b88968deb9df7fb22", contenttype:"ApplicationComponent"});
+												
+
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-abc230a612a64d039f9838b306224bd6", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-ba50f03dceff4d168da73d058850277b", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-01781bf84929493597ed38bd9d66ad42", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-2123f73da5654c8eb4e2698d8ab535b1", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-eeaa5652ce2745a3b8a9a4e8ea134e6a", contenttype:"FlowRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-55c22ec37e7d4e749e118519c79eba3f", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-1305788afe74487bad4434097700acd2", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-c744a796d7e5444c9be4d378c1493d2d", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-e065a706b70c494a912f49d75713f234", contenttype:"CompositionRelationship"});
+
+														
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-3bd6f25db27b4b94a646f63b49a33f84", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-24811cefba5b47be9023c59e6cafc447", contentid:"id-01e0f2ccb0bb4bceaf7574be26592d11", contenttype:"AccessRelationship"});
+
+												
+
+									dataFoldersContent.push({folderid:"id-f-views", contentid:"id-8437d6e5df7544cb8631fc250a8c9e72", contenttype:"ArchimateDiagramModel"});
+										dataViews.push({id:"id-8437d6e5df7544cb8631fc250a8c9e72", type:"ArchimateDiagramModel", name:decodeURL("5.+Vis%C3%A3o+Geral"), documentation:decodeURL("")});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-97d9797c5dd54ee6a81c05b77823cc59", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-52fb2a2256d242acbe37e4e8266a4610", contenttype:"Goal"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-d8f42c0d42e04e1bac587b7dea280642", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-stak1", contenttype:"Stakeholder"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-stak2", contenttype:"Stakeholder"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-cbe982ab82024d9c8e772da4a350a58a", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-driver", contenttype:"Driver"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-74f979edb8714ac599354ae528cfbc6f", contenttype:"Value"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-c5512b379df84c0194eeaf98642a48f0", contenttype:"Requirement"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-assess", contenttype:"Assessment"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-req", contenttype:"Requirement"});
+												
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-62da4934961243ccad15826f1b2c7d28", contenttype:"ValueStream"});
+												
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-br2", contenttype:"BusinessRole"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-br1", contenttype:"BusinessRole"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-bs", contenttype:"BusinessService"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-ba", contenttype:"BusinessActor"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-bp", contenttype:"BusinessProcess"});
+												
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-do-cm", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-ai-gh", contenttype:"ApplicationInterface"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-2086bc7778c749afbb62eb81403a5205", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-2fb06aec32a647e08eafad40838fede0", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-641eae2216d245aab5995e9a38054ab0", contenttype:"ApplicationComponent"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-55f787877d54497b89c224bd299cb41b", contenttype:"ApplicationComponent"});
+														
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-ai-ji", contenttype:"ApplicationInterface"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-do-bk", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-do-mt", contenttype:"DataObject"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-eb9a6cf32008473fb292c192eee14b34", contenttype:"ApplicationComponent"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-748835c3cfb3436b88968deb9df7fb22", contenttype:"ApplicationComponent"});
+												
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-cloud", contenttype:"Node"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-eef63497acf64dae9e7dba2377f131af", contenttype:"SystemSoftware"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-k8s", contenttype:"Node"});
+																		dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-f8bb306486934546a86838e274bb536d", contenttype:"TechnologyService"});
+																		dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-d936079e9bee4989a3f85df8146af57a", contenttype:"TechnologyService"});
+																		dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-fc6aeab6db3e421a8cd105fe0671ef12", contenttype:"TechnologyService"});
+																
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-aa8052415b864c04a9e343982a0d3514", contenttype:"TechnologyService"});
+																dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-09c345267b084ac0b797075fc5bccc83", contenttype:"SystemSoftware"});
+														
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-ji-ext", contenttype:"SystemSoftware"});
+														dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e-gh-ext", contenttype:"SystemSoftware"});
+												
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-3634ad89176a46528b97e56397857ff5", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-f52af8b03f8348feb2428e1e81666089", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-be802ef32bbc488fb7cf30c8ec260bd8", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-c7004bb0ee83477d9d0b98303b8e5812", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-63bb3f638c494eabb72f46c2a0855384", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-390b3f1107e54171bb8c79c3e320fd2d", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-01", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-87ebd74f4d594f6eb17c5e8839b28392", contenttype:"InfluenceRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-60d283d3c45c4b9eb876baf79288830c", contenttype:"RealizationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-4c059b3f375947dcb1d623736236317b", contenttype:"AssociationRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-80a06456e87d4c5eac687187c5ac10b5", contenttype:"RealizationRelationship"});
+
+												
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-a1ddde11aa4f4b1588ec85aabe14ad48", contenttype:"InfluenceRelationship"});
+
+												
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-12", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-10", contenttype:"AssociationRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-11", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-f34277bebf1b405da232e8740dcaca53", contenttype:"ServingRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-09", contenttype:"AssignmentRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-13", contenttype:"RealizationRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-ddc0b729519044ca8d99a7b0f001ec95", contenttype:"InfluenceRelationship"});
+
+												
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-abc230a612a64d039f9838b306224bd6", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-ba50f03dceff4d168da73d058850277b", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-1305788afe74487bad4434097700acd2", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-eeaa5652ce2745a3b8a9a4e8ea134e6a", contenttype:"FlowRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-e065a706b70c494a912f49d75713f234", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-55c22ec37e7d4e749e118519c79eba3f", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-01781bf84929493597ed38bd9d66ad42", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-c744a796d7e5444c9be4d378c1493d2d", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-2123f73da5654c8eb4e2698d8ab535b1", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-5eab8a145ac8439eb5033fc5fd89ff00", contenttype:"ServingRelationship"});
+
+														
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-3bd6f25db27b4b94a646f63b49a33f84", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-01e0f2ccb0bb4bceaf7574be26592d11", contenttype:"AccessRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-bb8fcfca53824bb1aee3e980b7a99af3", contenttype:"ServingRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-0fbf21685ca74962bd3d191e4719c5d3", contenttype:"ServingRelationship"});
+
+												
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-c514b64f89234dd48ba27a2daca7b8d6", contenttype:"RealizationRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-a760bc0225ec46109995604e3d5a2c54", contenttype:"CompositionRelationship"});
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-35", contenttype:"CompositionRelationship"});
+
+																						dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-3ca02ef767584a378b1c096de94fba5c", contenttype:"AssociationRelationship"});
+																						dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-f4f26bccec6a42f1a29b8b1905d44c91", contenttype:"RealizationRelationship"});
+																						dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-86e3b1f9f51e4a3abad8165bafd5f2de", contenttype:"AssociationRelationship"});
+																						dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-0318c19b141f4a5bbd11d7f4c6603ca3", contenttype:"AssociationRelationship"});
+
+																								dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-d2df1628f6544c1594af0c4cd8319a03", contenttype:"FlowRelationship"});
+
+																								dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-65dbf11763bc45a09a286c645a1a95d8", contenttype:"FlowRelationship"});
+																								dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-b325bb5c3f70403faa400dc77348a312", contenttype:"FlowRelationship"});
+																								dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-60b3d45c7de6482e895af29d62dea817", contenttype:"FlowRelationship"});
+
+																								dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-5babfc23203641e5887dda3554cf8fe1", contenttype:"FlowRelationship"});
+
+																
+																						dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-r-30", contenttype:"ServingRelationship"});
+
+														
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-5823734a16404d3295cc1ee65ebe08e5", contenttype:"FlowRelationship"});
+
+																				dataViewsContent.push({viewid:"id-8437d6e5df7544cb8631fc250a8c9e72", contentid:"id-1e58516130524f2089623744971d4334", contenttype:"FlowRelationship"});
+
+												
+
+
+
+
+
+						    alasql('CREATE TABLE Elements');
+						    alasql('CREATE TABLE Properties');
+						    alasql('CREATE TABLE Relationships');
+						    alasql('CREATE TABLE Views');
+						    alasql('CREATE TABLE ViewsContent');
+						    alasql('CREATE TABLE Folders');
+						    alasql('CREATE TABLE FoldersContent');
+
+						    alasql.tables.Elements.data = dataElements;
+						    alasql.tables.Properties.data = dataProperties;
+						    alasql.tables.Relationships.data = dataRelationships;
+						    alasql.tables.Views.data = dataViews;
+						    alasql.tables.ViewsContent.data = dataViewsContent;
+						    alasql.tables.Folders.data = dataFolders;
+						    alasql.tables.FoldersContent.data = dataFoldersContent;
+						</script> 
+						</div>
+			  </div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript">imageMapResize();</script>
+</body>
+</html>
